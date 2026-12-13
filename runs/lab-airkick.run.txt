@@ -1,0 +1,148 @@
+# Air kicks (Jump in the air with WallKick) stall the fall: how far do a slide hop and a slide jump carry with them?
+# K0 hop6 no kick
+abilities 3
+tp @hub3_mid+0,0,-13 0
+dir 0 1
+press slide
+wait sliding 0.5
+frames 10
+log K0 hop6 no kick jump
+press jump
+frames 5
+release jump
+wait air 0.5
+release slide
+wait ground 2.5
+log K0 hop6 no kick landed
+release all
+stop
+frames 30
+
+# K1 hop6 3 kicks
+abilities 3
+tp @hub3_mid+0,0,-13 0
+dir 0 1
+press slide
+wait sliding 0.5
+frames 10
+log K1 hop6 3 kicks jump
+press jump
+frames 5
+release jump
+wait air 0.5
+release slide
+wait vy<0 y<@hub3_mid+0.25 1.5
+tap jump
+log K1 hop6 3 kicks kick 1
+frames 3
+wait vy<0 y<@hub3_mid+0.25 1.5
+tap jump
+log K1 hop6 3 kicks kick 2
+frames 3
+wait vy<0 y<@hub3_mid+0.25 1.5
+tap jump
+log K1 hop6 3 kicks kick 3
+frames 3
+wait ground 2.5
+log K1 hop6 3 kicks landed
+release all
+stop
+frames 30
+
+# K2 hop3 3 kicks
+abilities 3
+tp @hub3_mid+0,0,-13 0
+dir 0 1
+press slide
+wait sliding 0.5
+frames 10
+log K2 hop3 3 kicks jump
+press jump
+frames 2
+release jump
+wait air 0.5
+release slide
+wait vy<0 y<@hub3_mid+0.25 1.5
+tap jump
+log K2 hop3 3 kicks kick 1
+frames 3
+wait vy<0 y<@hub3_mid+0.25 1.5
+tap jump
+log K2 hop3 3 kicks kick 2
+frames 3
+wait vy<0 y<@hub3_mid+0.25 1.5
+tap jump
+log K2 hop3 3 kicks kick 3
+frames 3
+wait ground 2.5
+log K2 hop3 3 kicks landed
+release all
+stop
+frames 30
+
+# K3 slidejump no kick
+abilities 11
+tp @hub3_mid+0,0,-13 0
+dir 0 1
+press slide
+wait sliding 0.5
+frames 10
+log K3 slidejump no kick jump
+press jump
+wait air 0.5
+release slide
+wait ground 2.5
+log K3 slidejump no kick landed
+release all
+stop
+frames 30
+
+# K4 slidejump 3 kicks
+abilities 11
+tp @hub3_mid+0,0,-13 0
+dir 0 1
+press slide
+wait sliding 0.5
+frames 10
+log K4 slidejump 3 kicks jump
+press jump
+wait air 0.5
+release slide
+wait vy<0 y<@hub3_mid+0.25 1.5
+tap jump
+log K4 slidejump 3 kicks kick 1
+frames 3
+wait vy<0 y<@hub3_mid+0.25 1.5
+tap jump
+log K4 slidejump 3 kicks kick 2
+frames 3
+wait vy<0 y<@hub3_mid+0.25 1.5
+tap jump
+log K4 slidejump 3 kicks kick 3
+frames 3
+wait ground 2.5
+log K4 slidejump 3 kicks landed
+release all
+stop
+frames 30
+
+# K5 slidejump 1 kick
+abilities 11
+tp @hub3_mid+0,0,-13 0
+dir 0 1
+press slide
+wait sliding 0.5
+frames 10
+log K5 slidejump 1 kick jump
+press jump
+wait air 0.5
+release slide
+wait vy<0 y<@hub3_mid+0.25 1.5
+tap jump
+log K5 slidejump 1 kick kick 1
+frames 3
+wait ground 2.5
+log K5 slidejump 1 kick landed
+release all
+stop
+frames 30

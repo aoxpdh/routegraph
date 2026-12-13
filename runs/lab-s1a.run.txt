@@ -1,0 +1,21 @@
+# Stage 1, first half: slide jump off the start pad into the wall ride (wall face z = 0.9, x 6.2..10.8), down onto the landing pad.
+abilities all
+tp @start
+dir 1 0.08
+hold ride
+press slide
+wait sliding 0.5
+frames 5
+log slide jump
+press jump
+wait wallrun 1.5
+log wall ride began
+release jump
+wait !wallrun 3.0
+log wall ride ended
+wait ground 2.0
+log landed
+release all
+stop
+frames 40
+log at rest

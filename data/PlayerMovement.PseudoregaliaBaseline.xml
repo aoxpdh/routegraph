@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PlayerMovementDefinitions schemaVersion="1">
+  <PlayerMovementDefinition id="player-movement.pseudoregalia-baseline">
+    <GroundMovement
+      WalkSpeed="5.5"
+      Acceleration="16"
+      Deceleration="30"
+      Friction="8" SlowWalkSpeed="2.3" InputAcceleration="37" InputDeceleration="55" />
+
+    <AirControl
+      Acceleration="14.4"
+      Deceleration="0"
+      FallingLateralFriction="9"
+      CounterSteerDotThreshold="-0.2"
+      TurnRateDegreesPerSecond="900" />
+
+    <PlatformInheritance
+      HorizontalVelocity="1"
+      VerticalVelocity="1" />
+
+    <Slide
+      Duration="0.6"
+      TickInterval="0.05"
+      RotationRate="80"
+      OverheadLockedTime="0.3"
+      OverheadTraceStartHeight="0.2"
+      OverheadTraceEndHeight="1.1"
+      OverheadTraceRadius="0.2"
+      OverheadNormalTolerance="30"
+      Height="0.4"
+      JumpHorizontalSpeed="11"
+      JumpVerticalSpeed="4"
+      JumpGravityScale="0.8"
+      JumpAirAcceleration="3.2"
+      JumpPhysicsOverrideDuration="0.5"
+      JumpRotationRate="80">
+      <SpeedCurve PreWrapMode="ClampForever" PostWrapMode="ClampForever">
+        <Key Time="0" Value="6" InTangent="46.840019" OutTangent="46.840019" InWeight="0" OutWeight="0" WeightedMode="None" />
+        <Key Time="0.2" Value="12" InTangent="-1.308092" OutTangent="-1.308092" InWeight="0.7146816" OutWeight="0.28587264" WeightedMode="Both" />
+        <Key Time="0.7" Value="5" InTangent="0" OutTangent="0" InWeight="0" OutWeight="0" WeightedMode="None" />
+      </SpeedCurve>
+    </Slide>
+
+    <UltraJump
+      BaseVerticalSpeed="12.75"
+      SpeedRangeMinimum="5.5"
+      SpeedRangeMaximum="9.5"
+      MinimumModifier="0.8"
+      FullModifier="1.25"
+      FullThreshold="1.2" />
+
+    <BunnyHop
+      HorizontalSpeed="11"
+      MinimumSpeed="8.25"
+      MaximumCount="0" />
+
+    <AirKick
+      Limit="3"
+      StartupDelay="0"
+      ActiveDuration="0.7"
+      MinimumVerticalSpeed="1.5"
+      InputHorizontalSpeed="0"
+      WallProbeDistance="0.7"
+      WallProbeRadius="0.3"
+      WallConfirmDistance="1"
+      WallHitStopDuration="0.1"
+      WallBounceDelay="0.04"
+      RotationRate="100"
+      ControlDuration="0"
+      PerfectWallJumpAngleTolerance="20" />
+
+    <Backflip
+      HorizontalSpeed="5"
+      VerticalSpeed="2.5"
+      GravityScale="0.8"
+      AirBrakingHorizontalSpeed="3"
+      AirBrakingVerticalSpeed="7"
+      AirBrakingControlLockDuration="0.5"
+      LandingFacingLockDuration="0.2" />
+
+    <Sideflip
+      TurnaroundMinimumSpeed="0.5"
+      TurnaroundInputDotThreshold="-0.6"
+      TurnaroundExitSpeed="1"
+      TurnaroundBraking="12"
+      TurnaroundMinimumDuration="0.3"
+      AirAcceleration="6.4"
+      RotationRate="15"
+      ControlDuration="0.5" />
+
+    <Rebound
+      HorizontalSpeed="5"
+      VerticalSpeed="10" />
+
+    <Bubble
+      CaptureDuration="0.25"
+      JumpHorizontalSpeed="7"
+      JumpVerticalSpeed="10"
+      DoubleJumpHorizontalSpeed="11"
+      DoubleJumpVerticalSpeed="2"
+      DoubleJumpGravityScale="0.4"
+      DoubleJumpAirAcceleration="8"
+      DoubleJumpControlDuration="0.5"
+      DoubleJumpRotationRate="25"
+      DoubleJumpHitStopDuration="0.1" />
+
+    <GroundPound
+      HangDuration="0.3"
+      StartupVerticalSpeed="2.5"
+      FallSpeed="20"
+      BounceInputWindow="0.75"
+      BounceVerticalSpeed="12.75"
+      LandingMovementLockDuration="0.91" />
+
+    <WallSlideAndJump
+      ContactGraceTime="0.12"
+      InputThreshold="0.25"
+      PerfectJumpAwaySpeed="4.5"
+      PerfectJumpVerticalSpeed="9"
+      ReflectedJumpSpeed="6"
+      ReflectedJumpVerticalSpeed="8"
+      KickControlLockDuration="0.5"
+      JumpLockTime="0.1"
+      PreJumpDistance="0.18" />
+
+    <WallRun
+      DetectionDistance="0.5"
+      MaximumDuration="4"
+      ClingLimit="5"
+      MinimumInput="0.2"
+      ReattachDelay="0"
+      EntryHorizontalSpeed="10"
+      EntryVerticalSpeed="2"
+      JumpHorizontalSpeed="8"
+      JumpVerticalSpeed="7"
+      JumpAirAcceleration="8"
+      JumpRotationRate="120"
+      JumpControlDuration="0.5"
+      ContinuationForwardReach="0.5"
+      ContinuationProbeCount="6">
+      <ForwardSpeedCurve PreWrapMode="ClampForever" PostWrapMode="ClampForever">
+        <Key Time="0" Value="6" InTangent="0" OutTangent="0" InWeight="0" OutWeight="0" WeightedMode="None" />
+        <Key Time="0.15" Value="10" InTangent="-0.571429" OutTangent="-0.571429" InWeight="0" OutWeight="0" WeightedMode="None" />
+        <Key Time="1.75" Value="5" InTangent="-2.978723" OutTangent="-2.978723" InWeight="0" OutWeight="0" WeightedMode="None" />
+        <Key Time="2.5" Value="3" InTangent="-3.083811" OutTangent="-3.083811" InWeight="0" OutWeight="0" WeightedMode="None" />
+        <Key Time="4" Value="1" InTangent="0" OutTangent="0" InWeight="0" OutWeight="0" WeightedMode="None" />
+      </ForwardSpeedCurve>
+      <VerticalSpeedCurve PreWrapMode="ClampForever" PostWrapMode="ClampForever">
+        <Key Time="0" Value="0.5" InTangent="2.344981" OutTangent="2.344981" InWeight="0" OutWeight="0" WeightedMode="None" />
+        <Key Time="0.15" Value="1" InTangent="0" OutTangent="0" InWeight="0" OutWeight="0" WeightedMode="None" />
+        <Key Time="0.5" Value="0.5" InTangent="-2.413793" OutTangent="-2.413793" InWeight="0" OutWeight="0" WeightedMode="None" />
+        <Key Time="1.6" Value="-2.5" InTangent="-3" OutTangent="-3" InWeight="0" OutWeight="0" WeightedMode="None" />
+        <Key Time="4" Value="-10" InTangent="0" OutTangent="0" InWeight="0" OutWeight="0" WeightedMode="None" />
+      </VerticalSpeedCurve>
+    </WallRun>
+
+    <Ledge
+      DetectionDistance="0.6"
+      MaximumRiseSpeed="3"
+      JumpVerticalSpeed="9"
+      JumpCollisionClearance="0.04"
+      ClimbDuration="0.34"
+      ClimbExitInset="0.62"
+      ClimbExitHeight="0.06"
+      ClimbArcHeight="0.22" />
+
+    <Pole
+      TraceStateDelay="0.2"
+      MaximumRiseSpeed="1.5"
+      ForwardTraceDistance="0.1"
+      ForwardTraceHalfExtentsX="0.3"
+      ForwardTraceHalfExtentsY="0.1"
+      ForwardTraceHalfExtentsZ="0.3"
+      TopCaptureRadius="0.5"
+      TopCaptureDistance="0.25"
+      OrbitRadius="0.3"
+      SpinRate="350"
+      ClimbUpSpeed="4.5"
+      ClimbDownSpeed="9"
+      Acceleration="16"
+      Braking="24"
+      JumpHorizontalSpeed="5"
+      JumpVerticalSpeed="8"
+      JumpAirAcceleration="0.8"
+      JumpRotationRate="0"
+      JumpControlDuration="0.3"
+      PerchJumpHorizontalSpeed="6"
+      PerchJumpVerticalSpeed="9"
+      PerchDuration="0.76666665"
+      TopEntryAnimationOffset="0.37" />
+
+    <CornerCollection
+      Distance="0.18"
+      Lookahead="0.08"
+      MinimumRiseSpeed="0.1" />
+
+    <JumpProfile
+      Height="2.06422"
+      ApexTime="0.458716"
+      FallTime="0.458716"
+      ReleasedCurveAdvance="0.2">
+      <StandardVelocityCurve PreWrapMode="ClampForever" PostWrapMode="ClampForever">
+        <Key Time="0" Value="10" InTangent="0" OutTangent="0" InWeight="0" OutWeight="0" WeightedMode="None" />
+        <Key Time="0.2" Value="4" InTangent="-21.11111" OutTangent="-21.11111" InWeight="0" OutWeight="0" WeightedMode="None" />
+        <Key Time="0.45" Value="0.5" InTangent="-2.793633" OutTangent="-2.793633" InWeight="0" OutWeight="0" WeightedMode="None" />
+        <Key Time="0.6" Value="-1.0000004" InTangent="-16.581047" OutTangent="-16.581047" InWeight="0" OutWeight="0" WeightedMode="None" />
+      </StandardVelocityCurve>
+    </JumpProfile>
+
+    <Forgiveness
+      CoyoteTime="0.12"
+      JumpBufferTime="0.12"
+      GroundedStickForce="2" />
+  </PlayerMovementDefinition>
+</PlayerMovementDefinitions>

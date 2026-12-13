@@ -1,0 +1,23 @@
+# Wall kick into a wall ride, on the stage 1 landing pad: kick off the south wall at an angle, catch the north wall.
+# South shaft wall face z = -1.3 (x 10.2..13.6); north walls: shaft wall face z = 1.3 (x 10.2..13.6), ride wall face z = 0.9 (x 13.1..19.8).
+abilities all
+
+# K1: diagonal run at the south wall, kick near the apex of the jump, steer north-east holding the wall ride
+tp 10.7,1.1,0.9 135
+dir 1 -1
+frames 3
+hold ride
+press jump
+wait air z<-0.8 1.2
+log K1 kick pressed
+tap jump
+dir 1 1
+frames 4
+log K1 just after the kick
+wait wallrun 1.2
+log K1 wall ride began
+wait !wallrun 4.0
+log K1 wall ride ended
+release all
+wait ground 3.0
+log K1 landed

@@ -1,0 +1,46 @@
+# Stage 3 gate way with the real character: through the doorway into the shaft, three kicks (back wall, cliff,
+# back wall), over the cliff onto the terrace, pound jump onto hub 3.
+abilities all
+tp @hub2
+frames 30
+mark s3
+aim @s3_l0_1_run
+wait dist<0.25 3.0
+log in the shaft
+dir -1 0
+frames 2
+press jump
+wait air vy<0.6 1.0
+log kick 1, at the back wall
+release jump
+frames 1
+tap jump
+dir 1 0
+wait x>@s3_l0_1_run+0.55 t>0.2 1.2
+log kick 2, at the cliff
+tap jump
+dir -1 0
+wait x<@s3_l0_1_run-0.55 t>0.2 1.2
+log kick 3, at the back wall
+tap jump
+dir 1 0
+wait ground y>@s3_l0_2_shaft-0.2 2.5
+log on the terrace
+aim @s3_l0_3_run
+wait dist<0.15 2.0
+stop
+frames 10
+log jump for the pound
+press jump
+wait air vy<0.5 1.0
+release jump
+tap slide
+wait pound 0.5
+wait !pound 2.0
+wait y>@hub3-0.7 1.5
+aim @hub3+0.6,0,0
+wait ground y>@hub3-0.2 2.0
+log on hub 3
+stop
+mark hub3
+frames 20

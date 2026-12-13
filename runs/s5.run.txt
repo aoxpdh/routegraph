@@ -1,0 +1,30 @@
+# Stage 5 gate way with the real character: slide under the low door, two jumps to the summit.
+abilities all
+tp @hub4
+frames 30
+mark s5
+aim @goal
+wait x>@hub4+0.4 1.0
+press slide
+wait sliding 1.0
+wait !sliding x>@s5_l0_1_door-2.5 3.0
+release slide
+log out of the door
+aim @s5_l0_2_pad
+wait ground x>@s5_l0_1_door+0.5 2.0
+press jump
+wait air 0.5
+wait ground 2.0
+expect y>@s5_l0_2_pad-0.2
+log on the pad
+release jump
+aim @goal
+frames 2
+press jump
+wait air 0.5
+wait ground 2.0
+expect y>@goal-0.2 x>@goal-0.7
+release jump
+stop
+mark goal
+frames 20

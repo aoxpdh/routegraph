@@ -1,0 +1,209 @@
+# P1 on the real character, following the optimal plan of the graph (27 edges).
+abilities 1
+tp @start
+cam chase -6.5 4.2 -0.4
+frames 40
+mark start
+
+# SlideHop start -> s1_l1_1_out  (13.500 m, +0.00 m, 1.298 s in the graph)
+goto @s1_l1_1_out hop
+# Jump s1_l1_1_out -> s1_l1_2_pad  (2.800 m, +1.15 m, 0.545 s in the graph)
+aim @s1_l1_2_pad
+press jump
+frames 14
+release jump
+wait air 0.5
+wait vy<0 1.5
+wait ground 2.0
+expect y>@s1_l1_2_pad-0.3
+# Jump s1_l1_2_pad -> s1_l1_3_pad  (2.800 m, +1.15 m, 0.545 s in the graph)
+goto @s1_l1_2_pad 0.45
+aim @s1_l1_3_pad
+press jump
+frames 14
+release jump
+wait air 0.5
+wait vy<0 1.5
+wait ground 2.0
+expect y>@s1_l1_3_pad-0.3
+# Jump s1_l1_3_pad -> s1_l1_4_pad  (2.800 m, +1.15 m, 0.545 s in the graph)
+goto @s1_l1_3_pad 0.45
+aim @s1_l1_4_pad
+press jump
+frames 14
+release jump
+wait air 0.5
+wait vy<0 1.5
+wait ground 2.0
+expect y>@s1_l1_4_pad-0.3
+# Jump s1_l1_4_pad -> s1_l1_5_top  (2.800 m, +1.15 m, 0.545 s in the graph)
+goto @s1_l1_4_pad 0.45
+aim @s1_l1_5_top
+press jump
+frames 14
+release jump
+wait air 0.5
+wait vy<0 1.5
+wait ground 2.0
+expect y>@s1_l1_5_top-0.3
+# Walk s1_l1_5_top -> s1_l1_6_lane_cut  (6.700 m, +0.00 m, 1.218 s in the graph)
+goto @s1_l1_6_lane_cut
+# Jump s1_l1_6_lane_cut -> s1_l1_8_in_cut  (4.243 m, +0.00 m, 0.800 s in the graph)
+aim @s1_l1_8_in_cut
+press jump
+frames 23
+release jump
+wait air 0.5
+wait vy<0 1.5
+wait ground 2.0
+expect y>@s1_l1_8_in_cut-0.3
+# Slide s1_l1_8_in_cut -> hub1_mid  (10.500 m, +0.00 m, 1.128 s in the graph)
+goto @hub1_mid slide
+mark hub1
+# SlideHop hub1_mid -> s2_l1_1_out_cut  (11.500 m, +0.00 m, 1.171 s in the graph)
+goto @s2_l1_1_out_cut hop
+# Jump s2_l1_1_out_cut -> s2_l1_4_ramp_low  (3.718 m, +0.51 m, 0.686 s in the graph)
+aim @s2_l1_4_ramp_low
+press jump
+frames 17
+release jump
+wait air 0.5
+wait vy<0 1.5
+wait ground 2.0
+expect y>@s2_l1_4_ramp_low-0.3
+# Walk s2_l1_4_ramp_low -> s2_l1_5_ramp_high  (11.332 m, +2.98 m, 2.130 s in the graph)
+goto @s2_l1_5_ramp_high
+# Jump s2_l1_5_ramp_high -> s2_l1_8_in_cut  (3.718 m, +0.51 m, 0.686 s in the graph)
+aim @s2_l1_8_in_cut
+press jump
+frames 17
+release jump
+wait air 0.5
+wait vy<0 1.5
+wait ground 2.0
+expect y>@s2_l1_8_in_cut-0.3
+# SlideHop s2_l1_8_in_cut -> hub2_mid  (11.500 m, +0.00 m, 1.171 s in the graph)
+goto @hub2_mid hop
+mark hub2
+# SlideHop hub2_mid -> s3_l1_1_out  (13.500 m, +0.00 m, 1.298 s in the graph)
+goto @s3_l1_1_out hop
+# LedgeGrab s3_l1_1_out -> s3_l1_2_ledge  (2.625 m, +2.67 m, 1.909 s in the graph)
+aim @s3_l1_2_ledge
+wait x>@s3_l1_1_out+0.85 3.0
+press jump
+wait ledge 1.5
+release jump
+frames 2
+press jump
+wait !ledge 1.0
+wait vy<0 1.5
+release jump
+wait ground y>@s3_l1_2_ledge-0.25 2.0
+# LedgeGrab s3_l1_2_ledge -> s3_l1_3_ledge  (2.625 m, +2.67 m, 1.909 s in the graph)
+aim @s3_l1_3_ledge
+wait x>@s3_l1_2_ledge+0.85 3.0
+press jump
+wait ledge 1.5
+release jump
+frames 2
+press jump
+wait !ledge 1.0
+wait vy<0 1.5
+release jump
+wait ground y>@s3_l1_3_ledge-0.25 2.0
+# LedgeGrab s3_l1_3_ledge -> s3_l1_4_ledge  (2.625 m, +2.67 m, 1.909 s in the graph)
+aim @s3_l1_4_ledge
+wait x>@s3_l1_3_ledge+0.85 3.0
+press jump
+wait ledge 1.5
+release jump
+frames 2
+press jump
+wait !ledge 1.0
+wait vy<0 1.5
+release jump
+wait ground y>@s3_l1_4_ledge-0.25 2.0
+# LedgeGrab s3_l1_4_ledge -> s3_l1_5_top  (2.625 m, +2.67 m, 1.909 s in the graph)
+aim @s3_l1_5_top
+wait x>@s3_l1_4_ledge+0.85 3.0
+press jump
+wait ledge 1.5
+release jump
+frames 2
+press jump
+wait !ledge 1.0
+wait vy<0 1.5
+release jump
+wait ground y>@s3_l1_5_top-0.25 2.0
+# SlideHop s3_l1_5_top -> hub3_mid  (13.500 m, +0.00 m, 1.298 s in the graph)
+goto @hub3_mid hop
+mark hub3
+cam chase -2 4 9
+# SlideHop hub3_mid -> s4_l1_1_out  (13.500 m, +0.00 m, 1.298 s in the graph)
+goto @s4_l1_1_out hop
+# Jump s4_l1_1_out -> s4_l1_2_pad  (2.900 m, +1.50 m, 0.601 s in the graph)
+aim @s4_l1_2_pad
+press jump
+frames 23
+release jump
+wait air 0.5
+wait vy<0 1.5
+wait ground 2.0
+expect y>@s4_l1_2_pad-0.3
+# Jump s4_l1_2_pad -> s4_l1_3_pad  (2.900 m, +1.50 m, 0.601 s in the graph)
+goto @s4_l1_2_pad 0.45
+aim @s4_l1_3_pad
+press jump
+frames 23
+release jump
+wait air 0.5
+wait vy<0 1.5
+wait ground 2.0
+expect y>@s4_l1_3_pad-0.3
+# Jump s4_l1_3_pad -> s4_l1_4_top  (2.900 m, +1.50 m, 0.601 s in the graph)
+goto @s4_l1_3_pad 0.45
+aim @s4_l1_4_top
+press jump
+frames 23
+release jump
+wait air 0.5
+wait vy<0 1.5
+wait ground 2.0
+expect y>@s4_l1_4_top-0.3
+# SlideHop s4_l1_4_top -> hub4_mid  (13.500 m, +0.00 m, 1.298 s in the graph)
+goto @hub4_mid hop
+mark hub4
+# ---- Stage 5, gate way: slide under the low door
+cam chase 1.2 3 -10
+aim @goal
+wait x>@hub4+0.4 z<0.4 z>-0.4 3.0
+press slide
+wait sliding 1.0
+wait !sliding x>@s5_l0_1_door-2.5 3.0
+release slide
+aim @s5_l0_2_pad
+wait ground x>@s5_l0_1_door+0.5 2.0
+
+# Jump s5_l0_1_door -> s5_l0_2_pad  (3.200 m, +1.20 m, 0.655 s in the graph)
+aim @s5_l0_2_pad
+press jump
+frames 23
+release jump
+wait air 0.5
+wait vy<0 1.5
+wait ground 2.0
+expect y>@s5_l0_2_pad-0.3
+# Jump s5_l0_2_pad -> goal  (3.200 m, +1.20 m, 0.655 s in the graph)
+goto @s5_l0_2_pad 0.45
+aim @goal
+press jump
+frames 23
+release jump
+wait air 0.5
+wait vy<0 1.5
+wait ground 2.0
+expect y>@goal-0.3
+mark goal
+release all
+stop
+frames 40

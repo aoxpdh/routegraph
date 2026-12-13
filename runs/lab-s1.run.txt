@@ -1,0 +1,37 @@
+# Stage 1 in one chain, never touching the landing pad:
+# slide jump -> wall ride (north wall) -> wall-run jump towards the south wall -> kick -> wall ride (north wall) -> hub 1.
+abilities all
+tp @start
+mark start
+dir 1 0.08
+hold ride
+press slide
+wait sliding 0.5
+frames 5
+press jump
+wait wallrun 1.5
+log ride 1 began
+release jump
+dir 1 0
+wait x>9.7 2.0
+log wall-run jump
+press jump
+dir 1 -1
+wait z<-0.75 1.0
+log kick pressed
+release jump
+frames 1
+tap jump
+dir 1 1
+wait wallrun 1.2
+log ride 2 began
+dir 1 0
+wait !wallrun 3.0
+log ride 2 ended
+wait ground 2.0
+mark hub1
+log landed
+release all
+stop
+frames 30
+log at rest

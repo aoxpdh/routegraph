@@ -1,0 +1,188 @@
+# P4 on the real character, following the optimal plan of the graph (23 edges).
+abilities 43
+tp @start
+cam chase -6.5 4.2 -0.4
+frames 40
+mark start
+
+# Slide start -> s1_l1_1_out  (13.500 m, +0.00 m, 1.519 s in the graph)
+goto @s1_l1_1_out slide
+# Jump s1_l1_1_out -> s1_l1_2_pad  (2.800 m, +1.15 m, 0.545 s in the graph)
+aim @s1_l1_2_pad
+press jump
+frames 14
+release jump
+wait air 0.5
+wait vy<0 1.5
+wait ground 2.0
+expect y>@s1_l1_2_pad-0.3
+# Jump s1_l1_2_pad -> s1_l1_3_pad  (2.800 m, +1.15 m, 0.545 s in the graph)
+goto @s1_l1_2_pad 0.45
+aim @s1_l1_3_pad
+press jump
+frames 14
+release jump
+wait air 0.5
+wait vy<0 1.5
+wait ground 2.0
+expect y>@s1_l1_3_pad-0.3
+# Jump s1_l1_3_pad -> s1_l1_4_pad  (2.800 m, +1.15 m, 0.545 s in the graph)
+goto @s1_l1_3_pad 0.45
+aim @s1_l1_4_pad
+press jump
+frames 14
+release jump
+wait air 0.5
+wait vy<0 1.5
+wait ground 2.0
+expect y>@s1_l1_4_pad-0.3
+# Jump s1_l1_4_pad -> s1_l1_5_top  (2.800 m, +1.15 m, 0.545 s in the graph)
+goto @s1_l1_4_pad 0.45
+aim @s1_l1_5_top
+press jump
+frames 14
+release jump
+wait air 0.5
+wait vy<0 1.5
+wait ground 2.0
+expect y>@s1_l1_5_top-0.3
+# Walk s1_l1_5_top -> s1_l1_6_lane_cut  (6.700 m, +0.00 m, 1.218 s in the graph)
+goto @s1_l1_6_lane_cut
+# Jump s1_l1_6_lane_cut -> s1_l1_8_in_cut  (4.243 m, +0.00 m, 0.800 s in the graph)
+aim @s1_l1_8_in_cut
+press jump
+frames 23
+release jump
+wait air 0.5
+wait vy<0 1.5
+wait ground 2.0
+expect y>@s1_l1_8_in_cut-0.3
+# SlideJumpRun s1_l1_8_in_cut -> hub1_mid  (10.500 m, +0.00 m, 1.063 s in the graph)
+goto @hub1_mid dash
+mark hub1
+# ---- Stage 2, gate way: pound jump onto the ledge, slide under the slab, slide jump with an air kick onto hub 2
+cam chase -1.5 3 -10
+aim @hub1_mid+0.3,0,0
+wait dist<0.2 3.0
+press jump
+release jump
+stop
+tap slide
+wait pound 0.5
+wait !pound 2.0
+wait y>@s2_l0_1_pound-0.7 1.5
+aim @s2_l0_1_pound+1.0,0,0
+wait ground y>@s2_l0_1_pound-0.2 2.0
+aim @hub2
+press slide
+wait sliding 0.5
+wait x>@s2_l0_2_run-0.2 1.5
+press jump
+wait air 0.5
+release slide
+release jump
+wait vy<0 y<@hub2+0.25 1.5
+tap jump
+wait x>@hub2-1.5 2.0
+stop
+wait ground 2.0
+release all
+expect y>@hub2-0.2 x>@hub2-0.3
+mark hub2
+
+# Walk hub2 -> hub2_mid  (1.500 m, +0.00 m, 0.273 s in the graph)
+goto @hub2_mid
+mark hub2
+# ---- Stage 3, gate way: doorway, three kicks up the shaft, terrace, pound jump onto hub 3
+cam chase -1.5 3 -10
+goto @s3_l0_1_run 0.25
+dir -1 0
+frames 2
+press jump
+wait air vy<0.6 1.0
+release jump
+frames 1
+tap jump
+dir 1 0
+wait x>@s3_l0_1_run+0.55 t>0.2 1.2
+tap jump
+dir -1 0
+wait x<@s3_l0_1_run-0.55 t>0.2 1.2
+tap jump
+dir 1 0
+wait ground y>@s3_l0_2_shaft-0.2 2.5
+dir 1 0
+wait x>@s3_l0_3_run-0.45 2.0
+press jump
+release jump
+stop
+tap slide
+wait pound 0.5
+wait !pound 2.0
+wait y>@hub3-0.7 1.5
+aim @hub4
+wait ground y>@hub3-0.2 2.0
+mark hub3
+
+# Walk hub3 -> hub3_mid  (1.500 m, +0.00 m, 0.273 s in the graph)
+goto @hub3_mid
+mark hub3
+# ---- Stage 4, gate way: slide under the low door, kick the cliff, kick the door wall, onto hub 4
+cam chase 1.2 3 -10
+aim @hub4
+wait x>@hub3+0.4 z<0.4 z>-0.4 3.0
+press slide
+wait sliding 1.0
+wait !sliding x>@s4_l0_1_door-0.9 3.0
+release slide
+dir 1 0
+wait ground 1.0
+press jump
+wait air vy<0.6 1.0
+release jump
+frames 1
+tap jump
+dir -1 0
+wait x<@s4_l0_1_door-0.55 t>0.2 1.2
+tap jump
+dir 1 0
+wait ground y>@hub4-0.2 2.5
+mark hub4
+
+# Walk hub4 -> hub4_mid  (1.500 m, +0.00 m, 0.273 s in the graph)
+goto @hub4_mid
+mark hub4
+# ---- Stage 5, gate way: slide under the low door
+cam chase 1.2 3 -10
+aim @goal
+wait x>@hub4+0.4 z<0.4 z>-0.4 3.0
+press slide
+wait sliding 1.0
+wait !sliding x>@s5_l0_1_door-2.5 3.0
+release slide
+aim @s5_l0_2_pad
+wait ground x>@s5_l0_1_door+0.5 2.0
+
+# Jump s5_l0_1_door -> s5_l0_2_pad  (3.200 m, +1.20 m, 0.655 s in the graph)
+aim @s5_l0_2_pad
+press jump
+frames 23
+release jump
+wait air 0.5
+wait vy<0 1.5
+wait ground 2.0
+expect y>@s5_l0_2_pad-0.3
+# Jump s5_l0_2_pad -> goal  (3.200 m, +1.20 m, 0.655 s in the graph)
+goto @s5_l0_2_pad 0.45
+aim @goal
+press jump
+frames 23
+release jump
+wait air 0.5
+wait vy<0 1.5
+wait ground 2.0
+expect y>@goal-0.3
+mark goal
+release all
+stop
+frames 40

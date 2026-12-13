@@ -1,0 +1,120 @@
+# Measures the running jump for different lengths of the button press (frames at 60 fps):
+# apex above the floor, time in the air and distance, on the flat plank south of hub 3.
+abilities none
+
+tp @hub3_mid+0,0,-12.5 0
+dir 0 1
+frames 30
+log H1 takeoff
+press jump
+release jump
+wait air 0.5
+wait vy<0 1.5
+log H1 apex
+wait ground 2.0
+log H1 landed
+frames 6
+
+tp @hub3_mid+0,0,-12.5 0
+dir 0 1
+frames 30
+log H3 takeoff
+press jump
+frames 2
+release jump
+wait air 0.5
+wait vy<0 1.5
+log H3 apex
+wait ground 2.0
+log H3 landed
+frames 6
+
+tp @hub3_mid+0,0,-12.5 0
+dir 0 1
+frames 30
+log H6 takeoff
+press jump
+frames 5
+release jump
+wait vy<0 1.5
+log H6 apex
+wait ground 2.0
+log H6 landed
+frames 6
+
+tp @hub3_mid+0,0,-12.5 0
+dir 0 1
+frames 30
+log H9 takeoff
+press jump
+frames 8
+release jump
+wait vy<0 1.5
+log H9 apex
+wait ground 2.0
+log H9 landed
+frames 6
+
+tp @hub3_mid+0,0,-12.5 0
+dir 0 1
+frames 30
+log H12 takeoff
+press jump
+frames 11
+release jump
+wait vy<0 1.5
+log H12 apex
+wait ground 2.0
+log H12 landed
+frames 6
+
+tp @hub3_mid+0,0,-12.5 0
+dir 0 1
+frames 30
+log H15 takeoff
+press jump
+frames 14
+release jump
+wait vy<0 1.5
+log H15 apex
+wait ground 2.0
+log H15 landed
+frames 6
+
+tp @hub3_mid+0,0,-12.5 0
+dir 0 1
+frames 30
+log H18 takeoff
+press jump
+frames 17
+release jump
+wait vy<0 1.5
+log H18 apex
+wait ground 2.0
+log H18 landed
+frames 6
+
+tp @hub3_mid+0,0,-12.5 0
+dir 0 1
+frames 30
+log H24 takeoff
+press jump
+frames 23
+release jump
+wait vy<0 1.5
+log H24 apex
+wait ground 2.0
+log H24 landed
+frames 6
+
+tp @hub3_mid+0,0,-12.5 0
+dir 0 1
+frames 30
+log HFULL takeoff
+press jump
+wait air 0.5
+wait vy<0 1.5
+log HFULL apex
+wait ground 2.0
+log HFULL landed
+release jump

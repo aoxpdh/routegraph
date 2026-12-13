@@ -1,0 +1,237 @@
+# Stage 2 gap, stick held toward hub 2 all the way: can a hop with an air kick bounce off the far edge and come back up?
+# D1 hop 6f + kick, forward
+abilities 35
+tp @s2_l0_1_pound 90
+stop
+frames 30
+wait ground speed<0.5 3.0
+aim @hub2
+press slide
+wait sliding 0.5
+wait x>@s2_l0_2_run-0.2 1.5
+press jump
+frames 5
+release jump
+wait air 0.5
+release slide
+wait vy<0 y<@hub2+0.25 1.5
+tap jump
+log D1 hop 6f + kick, forward kick
+frames 73
+log D1 hop 6f + kick, forward 1.2 s after the kick, stick still forward
+stop
+release all
+frames 20
+log D1 hop 6f + kick, forward END
+
+# D2 hop 6f + kick, forward, jump every 6 frames
+abilities 35
+tp @s2_l0_1_pound 90
+stop
+frames 30
+wait ground speed<0.5 3.0
+aim @hub2
+press slide
+wait sliding 0.5
+wait x>@s2_l0_2_run-0.2 1.5
+press jump
+frames 5
+release jump
+wait air 0.5
+release slide
+wait vy<0 y<@hub2+0.25 1.5
+tap jump
+log D2 hop 6f + kick, forward, jump every 6 frames kick
+frames 6
+tap jump
+frames 6
+tap jump
+frames 6
+tap jump
+frames 6
+tap jump
+frames 6
+tap jump
+frames 6
+tap jump
+frames 6
+tap jump
+frames 6
+tap jump
+frames 6
+tap jump
+frames 6
+tap jump
+frames 6
+tap jump
+frames 6
+tap jump
+frames 1
+log D2 hop 6f + kick, forward, jump every 6 frames 1.2 s after the kick, stick still forward
+stop
+release all
+frames 20
+log D2 hop 6f + kick, forward, jump every 6 frames END
+
+# D3 hop 3f + kick, forward, jump every 6 frames
+abilities 35
+tp @s2_l0_1_pound 90
+stop
+frames 30
+wait ground speed<0.5 3.0
+aim @hub2
+press slide
+wait sliding 0.5
+wait x>@s2_l0_2_run-0.2 1.5
+press jump
+frames 2
+release jump
+wait air 0.5
+release slide
+wait vy<0 y<@hub2+0.25 1.5
+tap jump
+log D3 hop 3f + kick, forward, jump every 6 frames kick
+frames 6
+tap jump
+frames 6
+tap jump
+frames 6
+tap jump
+frames 6
+tap jump
+frames 6
+tap jump
+frames 6
+tap jump
+frames 6
+tap jump
+frames 6
+tap jump
+frames 6
+tap jump
+frames 6
+tap jump
+frames 6
+tap jump
+frames 6
+tap jump
+frames 1
+log D3 hop 3f + kick, forward, jump every 6 frames 1.2 s after the kick, stick still forward
+stop
+release all
+frames 20
+log D3 hop 3f + kick, forward, jump every 6 frames END
+
+# D4 hop 6f + kick, forward, jump every 3 frames
+abilities 35
+tp @s2_l0_1_pound 90
+stop
+frames 30
+wait ground speed<0.5 3.0
+aim @hub2
+press slide
+wait sliding 0.5
+wait x>@s2_l0_2_run-0.2 1.5
+press jump
+frames 5
+release jump
+wait air 0.5
+release slide
+wait vy<0 y<@hub2+0.25 1.5
+tap jump
+log D4 hop 6f + kick, forward, jump every 3 frames kick
+frames 3
+tap jump
+frames 3
+tap jump
+frames 3
+tap jump
+frames 3
+tap jump
+frames 3
+tap jump
+frames 3
+tap jump
+frames 3
+tap jump
+frames 3
+tap jump
+frames 3
+tap jump
+frames 3
+tap jump
+frames 3
+tap jump
+frames 3
+tap jump
+frames 3
+tap jump
+frames 3
+tap jump
+frames 3
+tap jump
+frames 3
+tap jump
+frames 3
+tap jump
+frames 3
+tap jump
+frames 3
+tap jump
+frames 3
+tap jump
+frames 3
+tap jump
+frames 3
+tap jump
+frames 3
+tap jump
+frames 3
+tap jump
+frames 1
+log D4 hop 6f + kick, forward, jump every 3 frames 1.2 s after the kick, stick still forward
+stop
+release all
+frames 20
+log D4 hop 6f + kick, forward, jump every 3 frames END
+
+# D5 hop 7f + kick, forward, jump every 9 frames
+abilities 35
+tp @s2_l0_1_pound 90
+stop
+frames 30
+wait ground speed<0.5 3.0
+aim @hub2
+press slide
+wait sliding 0.5
+wait x>@s2_l0_2_run-0.2 1.5
+press jump
+frames 6
+release jump
+wait air 0.5
+release slide
+wait vy<0 y<@hub2+0.25 1.5
+tap jump
+log D5 hop 7f + kick, forward, jump every 9 frames kick
+frames 9
+tap jump
+frames 9
+tap jump
+frames 9
+tap jump
+frames 9
+tap jump
+frames 9
+tap jump
+frames 9
+tap jump
+frames 9
+tap jump
+frames 9
+tap jump
+frames 1
+log D5 hop 7f + kick, forward, jump every 9 frames 1.2 s after the kick, stick still forward
+stop
+release all
+frames 20
+log D5 hop 7f + kick, forward, jump every 9 frames END

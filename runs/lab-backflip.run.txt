@@ -1,0 +1,66 @@
+# Measures the air backflip (Slide held + Jump pressed in the air) on the real character.
+# 63 = the five abilities of the course + AirBackflip (4).
+abilities 63
+
+# B1: standing jump, backflip at the apex
+tp @hub3_mid+0,0,-8 0
+stop
+frames 10
+press jump
+wait air vy<0.5 1.0
+release jump
+hold slide
+frames 1
+log B1 backflip pressed
+tap jump
+frames 4
+log B1 just after
+wait vy<0 1.5
+log B1 apex
+wait ground 3.0
+log B1 landed
+release all
+frames 10
+
+# B2: running jump, backflip at the apex, stick kept forward
+tp @hub3_mid+0,0,-12 0
+dir 0 1
+frames 30
+press jump
+wait air vy<0.5 1.0
+release jump
+hold slide
+frames 1
+log B2 backflip pressed
+tap jump
+frames 4
+log B2 just after
+wait vy<0 1.5
+log B2 apex
+wait ground 3.0
+log B2 landed
+release all
+frames 10
+
+# B3: wall kick off the door wall of stage 4, then a backflip at the top of the bounce
+tp @hub3_mid 90
+dir 1 0
+frames 20
+press jump
+wait air vy<0.6 1.0
+release jump
+frames 1
+log B3 kick pressed
+tap jump
+wait vy<1.0 t>0.3 1.5
+hold slide
+frames 1
+log B3 backflip pressed
+tap jump
+frames 4
+log B3 just after
+wait vy<0 1.5
+log B3 apex
+release all
+wait ground 3.0
+log B3 landed

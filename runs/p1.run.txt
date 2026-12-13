@@ -1,0 +1,151 @@
+# P1 (Slide) on the real character, start pad to summit.
+abilities 1
+tp @start
+cam chase -6.5 4.2 -0.4
+frames 40
+mark start
+
+# ---- Stage 1, way round: plank out, four jumps up, lane, plank in
+goto @s1_l1_1_out slide
+aim @s1_l1_2_pad
+press jump
+wait air 0.5
+wait vy<0 1.0
+release jump
+wait ground 2.0
+expect y>@s1_l1_2_pad-0.25
+aim @s1_l1_3_pad
+press jump
+wait air 0.5
+wait vy<0 1.0
+release jump
+wait ground 2.0
+expect y>@s1_l1_3_pad-0.25
+aim @s1_l1_4_pad
+press jump
+wait air 0.5
+wait vy<0 1.0
+release jump
+wait ground 2.0
+expect y>@s1_l1_4_pad-0.25
+aim @s1_l1_5_top
+press jump
+wait air 0.5
+wait vy<0 1.0
+release jump
+wait ground 2.0
+expect y>@s1_l1_5_top-0.25
+goto @s1_l1_7_corner slide
+goto @hub1_mid slide
+mark hub1
+
+# ---- Stage 2, way round: plank out, ramp, plank in
+goto @s2_l1_2_out slide
+goto @s2_l1_3_ramp_foot
+goto @s2_l1_6_ramp_head
+goto @s2_l1_7_corner
+goto @hub2_mid slide
+mark hub2
+
+# ---- Stage 3, way round: plank out, four ledge grabs, plank in
+goto @s3_l1_1_out slide
+aim @s3_l1_2_ledge
+wait x>@s3_l1_1_out+0.85 3.0
+press jump
+wait ledge 1.5
+release jump
+frames 2
+press jump
+wait !ledge 1.0
+wait vy<0 1.5
+release jump
+wait ground y>@s3_l1_2_ledge-0.25 2.0
+aim @s3_l1_3_ledge
+wait x>@s3_l1_2_ledge+0.85 3.0
+press jump
+wait ledge 1.5
+release jump
+frames 2
+press jump
+wait !ledge 1.0
+wait vy<0 1.5
+release jump
+wait ground y>@s3_l1_3_ledge-0.25 2.0
+aim @s3_l1_4_ledge
+wait x>@s3_l1_3_ledge+0.85 3.0
+press jump
+wait ledge 1.5
+release jump
+frames 2
+press jump
+wait !ledge 1.0
+wait vy<0 1.5
+release jump
+wait ground y>@s3_l1_4_ledge-0.25 2.0
+aim @s3_l1_5_top
+wait x>@s3_l1_4_ledge+0.85 3.0
+press jump
+wait ledge 1.5
+release jump
+frames 2
+press jump
+wait !ledge 1.0
+wait vy<0 1.5
+release jump
+wait ground y>@s3_l1_5_top-0.25 2.0
+goto @hub3_mid slide
+mark hub3
+
+# ---- Stage 4, way round: plank out, three jumps, plank in
+cam chase -2 4 9
+goto @s4_l1_1_out slide
+aim @s4_l1_2_pad
+press jump
+wait air 0.5
+wait vy<0 1.0
+release jump
+wait ground 2.0
+expect y>@s4_l1_2_pad-0.25
+aim @s4_l1_3_pad
+press jump
+wait air 0.5
+wait vy<0 1.0
+release jump
+wait ground 2.0
+expect y>@s4_l1_3_pad-0.25
+aim @s4_l1_4_top
+press jump
+wait air 0.5
+wait vy<0 1.0
+release jump
+wait ground 2.0
+expect y>@s4_l1_4_top-0.25
+goto @hub4_mid slide
+mark hub4
+
+# ---- Stage 5, gate way: slide under the low door, two jumps to the summit
+cam chase 1.2 3 -10
+aim @goal
+wait x>@hub4+0.4 z<0.4 z>-0.4 3.0
+press slide
+wait sliding 1.0
+wait !sliding x>@s5_l0_1_door-2.5 3.0
+release slide
+aim @s5_l0_2_pad
+wait ground x>@s5_l0_1_door+0.5 2.0
+press jump
+wait air 0.5
+wait ground 2.0
+expect y>@s5_l0_2_pad-0.2
+release jump
+aim @goal
+frames 2
+press jump
+wait air 0.5
+wait ground 2.0
+expect y>@goal-0.2 x>@goal-0.7
+mark goal
+
+release all
+stop
+frames 40

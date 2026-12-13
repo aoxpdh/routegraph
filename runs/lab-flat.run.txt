@@ -1,0 +1,87 @@
+# How fast is flat ground with each ability? The planks either side of hub 3 form one straight line,
+# 27 m long (x = hub3_mid, z from -13.5 to 13.5). 43 = Slide, WallKick, SlideJump, GroundPound.
+abilities 43
+
+# F1: walking
+tp @hub3_mid+0,0,-13 0
+dir 0 1
+wait z>-12 3.0
+log F1 walk z=-12
+wait z>8 8.0
+log F1 walk z=8
+stop
+frames 20
+
+# F2: slides one after another (the driver's goto with "slide")
+tp @hub3_mid+0,0,-13 0
+frames 5
+log F2 slide chain start
+goto @hub3_mid+0,0,13 slide
+log F2 slide chain arrived
+frames 20
+
+# F3: slide jumps one after another, stick held forward
+tp @hub3_mid+0,0,-13 0
+dir 0 1
+press slide
+wait sliding 0.5
+frames 3
+log F3 jump 1
+press jump
+wait air 0.5
+release all
+wait ground 2.0
+log F3 landed 1
+press slide
+wait sliding 0.5
+frames 3
+log F3 jump 2
+press jump
+wait air 0.5
+release all
+wait ground 2.0
+log F3 landed 2
+frames 12
+log F3 0.2 s after landing 2
+stop
+frames 30
+log F3 at rest
+
+# F4: one slide jump, then walking on
+tp @hub3_mid+0,0,-13 0
+dir 0 1
+press slide
+wait sliding 0.5
+frames 3
+log F4 jump
+press jump
+wait air 0.5
+release all
+wait ground 2.0
+log F4 landed
+frames 6
+log F4 0.1 s after landing
+frames 12
+log F4 0.3 s after landing
+frames 12
+log F4 0.5 s after landing
+stop
+frames 20
+
+# F5: a plain jump out of a slide (no slide jump owned): does it keep the slide's speed?
+abilities 1
+tp @hub3_mid+0,0,-13 0
+dir 0 1
+press slide
+wait sliding 0.5
+frames 12
+log F5 jump out of the slide
+press jump
+wait air 0.5
+release all
+frames 3
+log F5 just after
+wait ground 2.0
+log F5 landed
+stop
+frames 20

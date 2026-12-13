@@ -1,0 +1,31 @@
+# Stage 4 gate way with the real character: slide under the low door into the shaft, kick the cliff, kick the
+# door wall, over the top of the cliff onto hub 4.
+abilities all
+tp @hub3
+frames 30
+mark s4
+aim @hub4
+wait x>@hub3+0.4 1.0
+press slide
+wait sliding 1.0
+wait !sliding x>@s4_l0_1_door-0.9 3.0
+release slide
+log in the shaft
+dir 1 0
+wait ground 1.0
+press jump
+wait air vy<0.6 1.0
+log kick 1, at the cliff
+release jump
+frames 1
+tap jump
+dir -1 0
+wait x<@s4_l0_1_door-0.55 t>0.2 1.2
+log kick 2, at the door wall
+tap jump
+dir 1 0
+wait ground y>@hub4-0.2 2.5
+log on hub 4
+stop
+mark hub4
+frames 20

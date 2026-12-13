@@ -1,0 +1,59 @@
+# The jump out of a slide ("slide hop"): range with the button held to the landing, and how the character stops.
+# Then: can a character without SlideJump cross the stage 2 gap this way?
+abilities 1
+
+# G1: slide, full jump, stick let go at the landing
+tp @hub3_mid+0,0,-13 0
+dir 0 1
+press slide
+wait sliding 0.5
+frames 10
+log G1 jump out of the slide
+press jump
+wait air 0.5
+wait ground 2.0
+log G1 landed
+release all
+stop
+frames 6
+log G1 0.1 s after, no stick
+frames 12
+log G1 0.3 s after, no stick
+frames 18
+log G1 0.6 s after, no stick
+frames 20
+
+# G2: the same, stick kept forward after the landing
+tp @hub3_mid+0,0,-13 0
+dir 0 1
+press slide
+wait sliding 0.5
+frames 10
+press jump
+wait air 0.5
+wait ground 2.0
+log G2 landed
+release jump
+release slide
+frames 6
+log G2 0.1 s after, stick forward
+frames 12
+log G2 0.3 s after, stick forward
+stop
+frames 30
+
+# G3: stage 2 gap without SlideJump (35 = Slide, WallKick, GroundPound): from the ledge, slide and plain jump
+abilities 35
+tp @s2_l0_1_pound 90
+aim @hub2
+press slide
+wait sliding 0.5
+wait x>@s2_l0_2_run-0.6 1.5
+log G3 plain jump out of the slide
+press jump
+wait air 0.5
+wait ground 3.0
+log G3 landed
+release all
+stop
+frames 20

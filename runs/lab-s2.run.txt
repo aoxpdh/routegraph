@@ -1,0 +1,37 @@
+# Stage 2: pound jump from hub 1 onto the ledge 4 m up, slide along it, slide jump across to hub 2.
+abilities all
+tp @hub1_mid
+mark start
+aim @hub1_mid+0.3,0,0
+wait dist<0.12 2.0
+stop
+frames 12
+log jump for the pound
+press jump
+wait air vy<0.5 1.0
+release jump
+tap slide
+wait pound 0.5
+wait !pound 2.0
+log bounce
+wait y>@s2_l0_1_pound-0.7 1.5
+aim @s2_l0_1_pound+1.2,0,0
+wait ground y>@s2_l0_1_pound-0.2 2.0
+log on the ledge
+aim @hub2
+press slide
+wait sliding 0.5
+wait x>@s2_l0_2_run-0.6 1.5
+log slide jump
+press jump
+wait air 0.5
+release slide
+wait x>@hub2-2.0 2.0
+stop
+wait ground 2.0
+log landed
+release all
+expect y>@hub2-0.2
+mark hub2
+frames 40
+log at rest

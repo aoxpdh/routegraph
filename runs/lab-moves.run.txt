@@ -1,0 +1,109 @@
+# Measures the real controller's moves on the planks beside hub 3 and against the door wall of stage 4.
+# The planks run north-south at x = hub3_mid; the door wall's face is 1.4 m east of them, 12 m wide.
+abilities all
+
+# E1 plain jump at a run
+tp @hub3_mid+0,0,-12 0
+dir 0 1
+frames 40
+log E1 jump
+press jump
+wait air 0.5
+wait ground 2.0
+log E1 landed
+release all
+frames 10
+
+# E2 slide jump
+tp @hub3_mid+0,0,-12 0
+dir 0 1
+frames 15
+press slide
+wait sliding 0.5
+frames 6
+log E2 slide jump
+press jump
+wait air 0.5
+wait ground 3.0
+log E2 landed
+release all
+frames 10
+
+# E3 pound and the automatic bounce
+tp @hub3_mid+0,0,-8 0
+stop
+frames 10
+press jump
+wait air vy<0.5 1.0
+log E3 apex of the jump
+tap slide
+wait pound 0.5
+wait !pound 2.0
+log E3 pound landed
+wait vy<0 2.0
+log E3 apex of the bounce
+wait ground 3.0
+release all
+frames 10
+
+# E3b pound with a timed jump press at the landing
+tp @hub3_mid+0,0,-8 0
+stop
+frames 10
+press jump
+wait air vy<0.5 1.0
+release jump
+tap slide
+wait pound 0.5
+wait y<18.25 2.0
+tap jump
+log E3b jump pressed at the landing
+wait vy<0 t>0.2 2.0
+log E3b apex of the boosted bounce
+wait ground 3.0
+release all
+frames 10
+
+# E4 wall kick straight at the door wall
+tp @hub3_mid 90
+dir 1 0
+frames 4
+press jump
+wait air vy<0.5 1.0
+log E4 kick pressed
+tap jump
+frames 70
+log E4 after the kick
+release all
+wait ground 3.0
+frames 10
+
+# E5 wall ride along the door wall
+tp @hub3_mid+1.05,0,-11 0
+dir 0 1
+frames 25
+hold ride
+press jump
+wait wallrun 1.5
+log E5 wall ride began
+wait !wallrun 8.0
+log E5 wall ride ended
+release all
+wait ground 3.0
+frames 10
+
+# E6 wall-run jump
+tp @hub3_mid+1.05,0,-11 0
+dir 0 1
+frames 25
+hold ride
+press jump
+wait wallrun 1.5
+release jump
+frames 18
+log E6 wall-run jump
+press jump
+frames 60
+log E6 one second after the wall-run jump
+release all
+wait ground 3.0

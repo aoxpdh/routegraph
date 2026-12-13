@@ -1,0 +1,128 @@
+# P3 (Slide, WallKick, GroundPound) on the real character, start pad to summit.
+abilities 35
+tp @start
+cam chase -6.5 4.2 -0.4
+frames 40
+mark start
+
+# ---- Stage 1, way round: plank out, four jumps up, lane, plank in
+goto @s1_l1_1_out slide
+aim @s1_l1_2_pad
+press jump
+wait air 0.5
+wait vy<0 1.0
+release jump
+wait ground 2.0
+expect y>@s1_l1_2_pad-0.25
+aim @s1_l1_3_pad
+press jump
+wait air 0.5
+wait vy<0 1.0
+release jump
+wait ground 2.0
+expect y>@s1_l1_3_pad-0.25
+aim @s1_l1_4_pad
+press jump
+wait air 0.5
+wait vy<0 1.0
+release jump
+wait ground 2.0
+expect y>@s1_l1_4_pad-0.25
+aim @s1_l1_5_top
+press jump
+wait air 0.5
+wait vy<0 1.0
+release jump
+wait ground 2.0
+expect y>@s1_l1_5_top-0.25
+goto @s1_l1_7_corner slide
+goto @hub1_mid slide
+mark hub1
+
+# ---- Stage 2, way round: plank out, ramp, plank in
+goto @s2_l1_2_out slide
+goto @s2_l1_3_ramp_foot
+goto @s2_l1_6_ramp_head
+goto @s2_l1_7_corner
+goto @hub2_mid slide
+mark hub2
+
+# ---- Stage 3, gate way: doorway, three kicks up the shaft, terrace, pound jump onto hub 3
+cam chase -1.5 3 -10
+goto @s3_l0_1_run 0.25
+dir -1 0
+frames 2
+press jump
+wait air vy<0.6 1.0
+release jump
+frames 1
+tap jump
+dir 1 0
+wait x>@s3_l0_1_run+0.55 t>0.2 1.2
+tap jump
+dir -1 0
+wait x<@s3_l0_1_run-0.55 t>0.2 1.2
+tap jump
+dir 1 0
+wait ground y>@s3_l0_2_shaft-0.2 2.5
+dir 1 0
+wait x>@s3_l0_3_run-0.45 2.0
+press jump
+release jump
+stop
+tap slide
+wait pound 0.5
+wait !pound 2.0
+wait y>@hub3-0.7 1.5
+aim @hub4
+wait ground y>@hub3-0.2 2.0
+mark hub3
+
+# ---- Stage 4, gate way: slide under the low door, kick the cliff, kick the door wall, onto hub 4
+cam chase 1.2 3 -10
+aim @hub4
+wait x>@hub3+0.4 z<0.4 z>-0.4 3.0
+press slide
+wait sliding 1.0
+wait !sliding x>@s4_l0_1_door-0.9 3.0
+release slide
+dir 1 0
+wait ground 1.0
+press jump
+wait air vy<0.6 1.0
+release jump
+frames 1
+tap jump
+dir -1 0
+wait x<@s4_l0_1_door-0.55 t>0.2 1.2
+tap jump
+dir 1 0
+wait ground y>@hub4-0.2 2.5
+mark hub4
+
+# ---- Stage 5, gate way: slide under the low door, two jumps to the summit
+cam chase 1.2 3 -10
+aim @goal
+wait x>@hub4+0.4 z<0.4 z>-0.4 3.0
+press slide
+wait sliding 1.0
+wait !sliding x>@s5_l0_1_door-2.5 3.0
+release slide
+aim @s5_l0_2_pad
+wait ground x>@s5_l0_1_door+0.5 2.0
+press jump
+wait air 0.5
+wait ground 2.0
+expect y>@s5_l0_2_pad-0.2
+release jump
+aim @goal
+frames 2
+press jump
+wait air 0.5
+wait ground 2.0
+expect y>@goal-0.2 x>@goal-0.7
+mark goal
+
+release all
+stop
+frames 40
