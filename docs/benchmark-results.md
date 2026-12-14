@@ -16,23 +16,23 @@
 - **PASS** `XmlPhysicsWallRide`: 7.5m wall ride OK (1.0543s, integrated from WallRun curves)
 - **PASS** `XmlPhysicsAirBackflip`: dy=3.0m OK (0.9941s), dy=3.6m rejected
 
-## 6. Playable Map Support Check
+## 2. Playable Map Support Check
 
 - Anchors checked: **54** | Walk/Slide edges checked: **47** | WallRide/SlideJump gaps checked: **4** | Blocks: **64**
 - **PASS** Every anchor and every Walk/Slide edge has ground under it, no walkway is steeper than 45 degrees, and every WallRide/SlideJump edge crosses a real gap.
 
-## 7. Unlisted Move Check
+## 3. Unlisted Move Check
 
 - Ground anchors: **51** | Unlisted moves that are physically possible pad edge to pad edge: **215** (jump 159, ledge grab 9, pound jump 47)
 - **PASS** None of them shortens the route of any profile, so the listed graph does not miss a shortcut of these kinds.
 - Not covered by this check: slide jumps, wall kicks and wall rides off surfaces the graph does not list, and standing on top of a wall.
 
-## 8. Wall And Replay Path Check
+## 4. Wall And Replay Path Check
 
 - Walls: **12** | Caps: **8** | Replay paths sampled: **94**
 - **PASS** Every wall is at least 1 m thick and carries a cap that overhangs each face by 0.7 m or more and is thinner than 0.4 m; no wall hangs less than 2 m above a floor (low-door lintels apart); no replay path enters a block.
 
-## 2. Accuracy Experiment (Synthetic Graphs: 6 / 8 / 10 / 12 nodes)
+## 5. Accuracy Experiment (Synthetic Graphs: 6 / 8 / 10 / 12 nodes)
 
 | Nodes | Seed | Edges | Paths | Plans | DFS (s) | Dijkstra (s) | A* (s) | Max Diff (s) | Unreachable Check | Status |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | :---: |
@@ -57,7 +57,7 @@
 | 12 | 1204 | 25 | 16 | 162 | 5.666606 | 5.666606 | 5.666606 | 0.00E+000 | PASS | PASS |
 | 12 | 1205 | 24 | 8 | 108 | 8.432939 | 8.432939 | 8.432939 | 0.00E+000 | PASS | PASS |
 
-## 3. Ability Progression Experiment (Single Demo Room, Fixed Start -> Goal)
+## 6. Ability Progression Experiment (Single Demo Room, Fixed Start -> Goal)
 
 - Room anchors: **54** | Total directed edges: **94**
 
@@ -91,7 +91,7 @@
 - **PASS** P6 takes the stage 4 shaft with one kick and an air backflip in place of two kicks (0.61s faster than P5)
 - **PASS** Every unlock from P2 on adds one stage that needs two different abilities chained (P1 0, P2 1, P3 2, P4 3, P5 4)
 - **PASS** Slide alone opens exactly one passage: the low door below the summit
-- **PASS** P0 reaches the summit on foot: planks and ramps, 12 jumps and 4 ledge grabs, in 42.4 s (aim: about 40 s; the user accepted a little over, 2026-12-07)
+- **PASS** P0 reaches the summit on foot: planks and ramps, 12 jumps and 4 ledge grabs, in 42.4 s (aim: about 40 s)
 - **PASS** The goal is the highest anchor of the course (26.2 m above the start)
 - **PASS** The anchors of the course span 71 m in length and 27 m in width (54 anchors, 94 edges)
 - **PASS** The crown of the spire is in view from the start pad: 5 of 9 sight lines across it are clear
@@ -114,12 +114,12 @@
 | P5: + WallRide | 17.67 | 24.73 | 42% |
 | P6: + AirBackflip | 17.06 | 25.33 | 40% |
 
-## 4. Control Group Experiment
+## 7. Control Group Experiment
 
 - **PASS** Uniform cost scaling (`×2.5` on all edges, P0): Optimal route unchanged (`True`), total time `42.3968s -> 105.9921s` (exact `×2.5`).
 - **PASS** Selective action speedup (`Walk` `×0.25` duration on P0): Optimal plan changed (`True`), `42.3968s -> 19.6396s` (walking round the plank corners replaces the jumps that cut them).
 
-## 5. Scalability Experiment (50 / 100 / 250 / 500 nodes, 10 seeds × 3 pairs × 5 repeats)
+## 8. Scalability Experiment (50 / 100 / 250 / 500 nodes, 10 seeds × 3 pairs × 5 repeats)
 
 | Nodes | Avg Edges | Queries | Dijkstra Median (ms) | Dijkstra p95 (ms) | A* Median (ms) | A* p95 (ms) | Dijkstra Mean Exp | A* Mean Exp | Node Reduction | Agreement |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |

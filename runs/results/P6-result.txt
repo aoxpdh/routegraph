@@ -1,0 +1,5 @@
+PASS script complete
+elapsed=16.133s
+marks: start=1.000s, hub1=3.567s, hub2=6.050s, hub2=6.167s, hub3=10.333s, hub3=10.617s, hub4=12.750s, hub4=13.017s, goal=15.467s
+frames=484
+state: pos=(71.10,26.22,0.00) vel=(0.0,-2.3,0.0) G---- kicks=0

@@ -24,7 +24,7 @@ plt.rcParams.update({
 PROFILES = ["P0", "P1", "P2", "P3", "P4", "P5", "P6"]
 ABILITY = ["none", "+Slide", "+WallKick", "+PoundJump", "+SlideJump", "+WallRide", "+Backflip"]
 GRAPH = [42.40, 29.21, 27.74, 23.14, 20.72, 17.67, 17.06]   # benchmark section 3
-REAL = [42.43, 30.20, 28.22, 22.37, 19.00, 14.60, 14.47]    # one scripted replay per profile
+REAL = [42.43, 30.20, 28.22, 22.37, 19.00, 14.60, 14.47]    # goal - start in runs/results/P<n>-result.txt
 ROUTES = [32, 40, 80, 160, 200, 300, 300]
 PLANS = [32, 1_294_704, 1_438_560, 1_598_400, 2_530_800, 2_671_400, 2_938_540]
 NODES = [50, 100, 250, 500]

@@ -84,6 +84,8 @@ All plans in the video and all optimal times below come from **Dijkstra**. A\* i
 | P5 +WallRide | 84 | 54/54 | 300 | 2,671,400 | 17.67 | 14.60 |
 | P6 +Backflip | 85 | 54/54 | 300 | 2,938,540 | 17.06 | 14.47 |
 
+The recorded run is goal mark minus start mark in the result file the Unity demo wrote for each profile. The files and the scripts that produced them are in [`runs/`](runs/README.md).
+
 Two properties hold for every step, and the benchmark asserts them automatically: **the reachable set never shrinks and the minimum time never increases.** That follows from the model, because an ability only *adds* edges.
 
 The largest single gain is the slide (−13.2 s): slide hops at 12 m/s replace walking on every flat stretch. The air backflip is the smallest (−0.61 s in the graph, −0.13 s in the game) and opens no new anchor, so we do not claim a large effect for it.
@@ -122,7 +124,7 @@ Because the course only moves forward, its graph has **no cycles**, so a dynamic
 
 ## 8. Model versus reality
 
-Every recorded time comes from one scripted replay of the real character in Unity (`runs/`), not from a human player.
+Every recorded time comes from one scripted replay of the real character in Unity, not from a human player. The replay scripts are generated from the graph's optimal plans by `runs/make_plan_route.py`, and the result files are in `runs/results/` ([details](runs/README.md)).
 
 - **P0–P2:** the real run is within one second of the graph.
 - **P3–P6:** the real run is 0.8–3.1 s **faster**. The edge times for wall kicks, pound jumps and wall rides are conservative; along a wall the character keeps more speed than the edge cost assumes. The graph optimum is therefore a model, not a lower bound for real play.
@@ -131,6 +133,16 @@ Every recorded time comes from one scripted replay of the real character in Unit
 ## 9. Limits and next steps
 
 **Limits.** Static platforms; fixed abilities during one query; no momentum, cooldowns or combat; edge times are estimates from the movement data; one scripted replay per profile.
+
+**Planned in the proposal but not measured.**
+- Exhaustive DFS was run on the demo room and the 6–12-node graphs only, so there is no DFS completion rate under a 1 s limit for the 50–500-node graphs.
+- Frontier (priority-queue) size was not recorded.
+- Rebuilding the graph after a change of profile, start or goal was not timed separately from the search.
+
+**Questions from the presentation Q&A.**
+- *Counting on a DAG* (group B2). The course has no cycles, so routes and plans could also be counted in O(V + E) by summing path counts in topological order. The DFS counter is kept because it also works on levels with loops, where only simple paths are counted.
+- *Speed carried between moves* (group B1). If the speed at the end of one move changed the time of the next, a node of anchors alone would break Dijkstra's optimality. The state would have to become (anchor, arrival-speed band), which keeps every edge cost fixed and non-negative at the price of more states.
+- *Pruning parallel edges* (group A4). For the minimum time alone, keeping only the fastest edge between two anchors gives the same optimum. All parallel edges are kept here because the plan counts and the chosen action need them. The effect of pruning on search time was not measured.
 
 **Next.** Learn edge times from recorded runs instead of the conservative estimates; add the moves the replays discovered; and use the graph as a level-design tool that checks a level for ability locks and dead ends before anyone plays it.
 
@@ -148,7 +160,7 @@ src/RouteGraph.Core/   pure C# 9 core, no Unity dependency (the same files the U
 bench/                 console benchmark: all checks and experiments, other shortest-path algorithms
 data/                  the game's movement parameters
 docs/                  benchmark-results.md and the figures in this README
-runs/                  the scripted replays of the real character, one per profile
+runs/                  replay scripts, their generator and the result files of the real character (runs/README.md)
 tools/make_figures.py  draws the figures from the published numbers
 ```
 
@@ -165,7 +177,7 @@ dotnet run --project bench/RouteGraphBench.csproj -c Release                # ev
 dotnet run --project bench/RouteGraphBench.csproj -c Release -- compare     # DAG DP, Bellman-Ford, Floyd-Warshall, bidirectional, BFS
 ```
 
-Timing columns change slightly from machine to machine; counts, optima and agreement do not.
+The timings in `docs/benchmark-results.md` and in this README were measured on a Windows 11 Pro desktop with an AMD Ryzen 5 7500F (6 cores) and 32 GB of RAM. Timing columns change from machine to machine; counts, optima, settled nodes and agreement do not. A rerun on a different machine reproduced all of them exactly, and A\* was again slower than Dijkstra at every size.
 
 ## References
 

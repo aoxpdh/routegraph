@@ -72,27 +72,27 @@ namespace RouteGraphBench
             Console.WriteLine("=== 1. Unit & Edge-Case Verification ===");
             failures += RunUnitTests(parameters, report);
 
-            Console.WriteLine("\n=== 6. Playable Map Support Check ===");
+            Console.WriteLine("\n=== 2. Playable Map Support Check ===");
             failures += RunMapSupportCheck(parameters, report);
 
-            Console.WriteLine("\n=== 7. Unlisted Move Check ===");
+            Console.WriteLine("\n=== 3. Unlisted Move Check ===");
             failures += RunLoopholeCheck(parameters, report);
 
-            Console.WriteLine("\n=== 8. Wall And Replay Path Check ===");
+            Console.WriteLine("\n=== 4. Wall And Replay Path Check ===");
             failures += RunWallCheck(parameters, report);
 
-            Console.WriteLine("\n=== 2. Accuracy Experiment (6/8/10/12 nodes) ===");
+            Console.WriteLine("\n=== 5. Accuracy Experiment (6/8/10/12 nodes) ===");
             failures += RunAccuracyExperiment(report);
 
-            Console.WriteLine("\n=== 3. Ability Progression Experiment (Demo Room P0-P5) ===");
+            Console.WriteLine("\n=== 6. Ability Progression Experiment (Demo Room P0-P6) ===");
             failures += RunAbilityProgressionExperiment(parameters, report);
 
-            Console.WriteLine("\n=== 4. Control Group Experiment ===");
+            Console.WriteLine("\n=== 7. Control Group Experiment ===");
             failures += RunControlGroupExperiment(parameters, report);
 
             if (mode == "all")
             {
-                Console.WriteLine("\n=== 5. Scalability Experiment (50/100/250/500 nodes) ===");
+                Console.WriteLine("\n=== 8. Scalability Experiment (50/100/250/500 nodes) ===");
                 failures += RunScalabilityExperiment(report);
 
                 Console.WriteLine("\n=== 9. Other Shortest-Path Algorithms ===");
@@ -237,7 +237,7 @@ namespace RouteGraphBench
                 }
             }
 
-            report.AppendLine("## 6. Playable Map Support Check");
+            report.AppendLine("## 2. Playable Map Support Check");
             report.AppendLine();
             report.AppendLine($"- Anchors checked: **{anchors}** | Walk/Slide edges checked: **{groundEdges}** | WallRide/SlideJump gaps checked: **{gapEdges}** | Blocks: **{room.GeometryBlocks.Count}**");
             foreach (string problem in problems)
@@ -418,7 +418,7 @@ namespace RouteGraphBench
                     MovementPhysics.GetRequiredAbilities(x.Kind), x.Cost, new EdgeMetadata { Note = "unlisted" });
             }
 
-            report.AppendLine("## 7. Unlisted Move Check");
+            report.AppendLine("## 3. Unlisted Move Check");
             report.AppendLine();
             report.AppendLine($"- Ground anchors: **{ground.Count}** | Unlisted moves that are physically possible pad edge to pad edge: **{extras.Count}** "
                 + $"(jump {extras.Count(x => x.Kind == ActionKind.Jump)}, ledge grab {extras.Count(x => x.Kind == ActionKind.LedgeGrab)}, pound jump {extras.Count(x => x.Kind == ActionKind.PoundJump)})");
@@ -515,7 +515,7 @@ namespace RouteGraphBench
                 if (hit != null) problems.Add($"{e.EdgeId}: the replay path passes through {hit}");
             }
 
-            report.AppendLine("## 8. Wall And Replay Path Check");
+            report.AppendLine("## 4. Wall And Replay Path Check");
             report.AppendLine();
             report.AppendLine($"- Walls: **{walls.Count}** | Caps: **{caps.Count}** | Replay paths sampled: **{sampled}**");
             foreach (string problem in problems)
@@ -654,7 +654,7 @@ namespace RouteGraphBench
             int[] sizes = { 6, 8, 10, 12 };
             int seedsPerSize = 5;
 
-            report.AppendLine("## 2. Accuracy Experiment (Synthetic Graphs: 6 / 8 / 10 / 12 nodes)");
+            report.AppendLine("## 5. Accuracy Experiment (Synthetic Graphs: 6 / 8 / 10 / 12 nodes)");
             report.AppendLine();
             report.AppendLine("| Nodes | Seed | Edges | Paths | Plans | DFS (s) | Dijkstra (s) | A* (s) | Max Diff (s) | Unreachable Check | Status |");
             report.AppendLine("| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | :---: |");
@@ -713,7 +713,7 @@ namespace RouteGraphBench
             DemoRoomBuildResult room = DemoRoomDefinition.Build(p);
             IReadOnlyList<AbilityProfile> profiles = AbilityProfile.CreateStandardProfiles();
 
-            report.AppendLine("## 3. Ability Progression Experiment (Single Demo Room, Fixed Start -> Goal)");
+            report.AppendLine("## 6. Ability Progression Experiment (Single Demo Room, Fixed Start -> Goal)");
             report.AppendLine();
             report.AppendLine($"- Room anchors: **{room.Graph.NodeCount}** | Total directed edges: **{room.Graph.EdgeCount}**");
             report.AppendLine();
@@ -884,7 +884,7 @@ namespace RouteGraphBench
             AssertNamed(summaries["P0"].Dijkstra.Plan.All(e => e.Action == ActionKind.Walk || e.Action == ActionKind.Jump || e.Action == ActionKind.LedgeGrab)
                     && Time("P0") <= 45.0 && Time("P0") >= 30.0,
                 $"P0 reaches the summit on foot: planks and ramps, {summaries["P0"].Dijkstra.Plan.Count(e => e.Action == ActionKind.Jump)} jumps and "
-                + $"{summaries["P0"].Dijkstra.Plan.Count(e => e.Action == ActionKind.LedgeGrab)} ledge grabs, in {Time("P0"):F1} s (aim: about 40 s; the user accepted a little over, 2026-12-07)");
+                + $"{summaries["P0"].Dijkstra.Plan.Count(e => e.Action == ActionKind.LedgeGrab)} ledge grabs, in {Time("P0"):F1} s (aim: about 40 s)");
 
             Vec3 startPos = room.Graph.Nodes[room.StartIndex].Position, goalPos = room.Graph.Nodes[room.GoalIndex].Position;
             AssertNamed(room.Graph.Nodes.All(n => n.Position.Y <= goalPos.Y + 1e-9) && goalPos.Y - startPos.Y > 20.0,
@@ -1008,7 +1008,7 @@ namespace RouteGraphBench
             DemoRoomBuildResult room = DemoRoomDefinition.Build(p);
             AbilityMask p0 = AbilityMask.None;
 
-            report.AppendLine("## 4. Control Group Experiment");
+            report.AppendLine("## 7. Control Group Experiment");
             report.AppendLine();
 
             // A) Uniform cost scaling (x2.5): optimal edge sequence must stay identical, total time scales by 2.5x.
@@ -1058,7 +1058,7 @@ namespace RouteGraphBench
             const int pairCount = 3;
             const int repeats = 5;
 
-            report.AppendLine("## 5. Scalability Experiment (50 / 100 / 250 / 500 nodes, 10 seeds × 3 pairs × 5 repeats)");
+            report.AppendLine("## 8. Scalability Experiment (50 / 100 / 250 / 500 nodes, 10 seeds × 3 pairs × 5 repeats)");
             report.AppendLine();
             report.AppendLine("| Nodes | Avg Edges | Queries | Dijkstra Median (ms) | Dijkstra p95 (ms) | A* Median (ms) | A* p95 (ms) | Dijkstra Mean Exp | A* Mean Exp | Node Reduction | Agreement |");
             report.AppendLine("| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |");
